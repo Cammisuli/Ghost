@@ -5,14 +5,17 @@ name: Koenig Demo
 # source, with the custom domain set in repo settings, and the KLIPY API key
 # secret to be present.
 
-on:
-  push:
-    branches: [main]
-    paths:
-      - 'koenig/**'
-      - 'pnpm-lock.yaml'
-      - '.github/workflows/koenig-demo.yml'
-  workflow_dispatch:
+# Nx Cloud CI now runs CI for this repository, so this workflow no longer runs on its own.
+# To run it again on every change, restore the triggers below and remove `on: workflow_dispatch`.
+# on:
+#   push:
+#     branches: [main]
+#     paths:
+#       - 'koenig/**'
+#       - 'pnpm-lock.yaml'
+#       - '.github/workflows/koenig-demo.yml'
+#   workflow_dispatch:
+on: workflow_dispatch
 
 concurrency:
   group: koenig-demo

@@ -14,16 +14,19 @@ name: i18n Review Checks
 # lockfile only — a full `pnpm install` of the monorepo isn't needed to lint
 # five files.
 
-on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/scripts/i18n-review/**'
-      - '.github/workflows/i18n-review-checks.yml'
-  pull_request:
-    paths:
-      - '.github/scripts/i18n-review/**'
-      - '.github/workflows/i18n-review-checks.yml'
+# Nx Cloud CI now runs CI for this repository, so this workflow no longer runs on its own.
+# To run it again on every change, restore the triggers below and remove `on: workflow_dispatch`.
+# on:
+#   push:
+#     branches: [main]
+#     paths:
+#       - '.github/scripts/i18n-review/**'
+#       - '.github/workflows/i18n-review-checks.yml'
+#   pull_request:
+#     paths:
+#       - '.github/scripts/i18n-review/**'
+#       - '.github/workflows/i18n-review-checks.yml'
+on: workflow_dispatch
 
 permissions:
   contents: read
