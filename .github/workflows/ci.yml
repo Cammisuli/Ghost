@@ -1,16 +1,19 @@
 name: CI
-on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-  push:
-    # Ref: GHA Filter pattern syntax: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#filter-pattern-cheat-sheet
-    # Run on pushes to main, release branches, and previous/future major version branches
-    branches:
-      - main
-      - 'v[0-9]+.*' # Matches any release branch, e.g. v6.0.3, v12.1.0
-      - '[0-9]+.x' # Matches any major version branch, e.g. 5.x, 23.x
-    tags:
-      - 'v[0-9]*' # Version tags trigger release publishing (npm, GitHub Release, Docker)
+# Nx Cloud CI now runs CI for this repository, so this workflow no longer runs on its own.
+# To run it again on every change, restore the triggers below and remove `on: workflow_dispatch`.
+# on:
+#   pull_request:
+#     types: [opened, synchronize, reopened]
+#   push:
+#     # Ref: GHA Filter pattern syntax: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#filter-pattern-cheat-sheet
+#     # Run on pushes to main, release branches, and previous/future major version branches
+#     branches:
+#       - main
+#       - 'v[0-9]+.*' # Matches any release branch, e.g. v6.0.3, v12.1.0
+#       - '[0-9]+.x' # Matches any major version branch, e.g. 5.x, 23.x
+#     tags:
+#       - 'v[0-9]*' # Version tags trigger release publishing (npm, GitHub Release, Docker)
+on: workflow_dispatch
 
 env:
   FORCE_COLOR: 1
